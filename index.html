@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Safety in Lab — 30 Practice Questions</title>
+  <!-- Load Inter font for clean readability -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+
+    .option-card {
+      transition: transform 0.14s ease, border-color 0.14s ease, background-color 0.14s ease;
+    }
+
+    .option-card:active {
+      transform: scale(0.994);
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(5px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .feedback-enter {
+      animation: fadeSlideIn 0.2s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-slate-900 selection:text-white">
+
+  <!-- Minimal top bar for progress and reset -->
+  <header class="sticky top-0 z-20 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 py-4">
+      <div class="flex items-center justify-between gap-4">
+        <div>
+          <h1 class="text-lg sm:text-xl font-extrabold text-slate-900">Safety in Lab — 30 Practice Questions</h1>
+          <p class="text-xs sm:text-sm text-slate-500">Level 1 (1–10) • Level 2 (11–20) • Level 3 (21–30)</p>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <div class="text-right text-xs sm:text-sm font-semibold text-slate-700 bg-slate-100 border border-slate-200 px-3 py-1.5 rounded-lg">
+            <span>Answered: </span>
+            <span id="answeredCount" class="font-bold text-slate-900">0/30</span>
+            <span class="mx-1.5 text-slate-400">|</span>
+            <span>Correct: </span>
+            <span id="correctCount" class="font-bold text-emerald-700">0</span>
+          </div>
+          <button
+            id="resetBtn"
+            type="button"
+            class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 cursor-pointer transition"
+          >
+            Reset
+          </button>
+        </div>
+      </div>
+
+      <div class="mt-3 w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
+        <div id="progressBar" class="h-full bg-slate-800 transition-all duration-300" style="width: 0%"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main container holding all 30 questions -->
+  <main id="quizContainer" class="max-w-3xl mx-auto px-4 sm:px-6 py-6 space-y-8"></main>
+
+  <!-- Non-blocking reset status notification -->
+  <div id="resetNotice" class="hidden fixed bottom-5 right-5 z-40 bg-slate-900 text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-lg shadow-md">
+    Quiz progress reset.
+  </div>
+
+  <script>
+    /**
+     * All 30 questions from Safety_in_Lab_30_Questions.pdf in original English wording,
+     * with answer key explanations and option-specific right/wrong reasons.
+     */
+    const QUIZ_QUESTIONS = [
+      // ==================== LEVEL 1 - EASY (Questions 1-10) ====================
+      {
+        id: 1,
+        level: 1,
+        levelTitle: "Level 1 - Easy (Questions 1-10)",
+        question: "1. Which chapter of the course covers Sampling and Sample Preparation?",
+        options: {
+          A: "Chapter 1",
+          B: "Chapter 2",
+          C: "Chapter 3",
+          D: "Chapter 4"
+        },
+        correct: "B",
+        keyExplanation: "Chapter 1 = Safety in Lab, Chapter 2 = Sampling and Sample Preparation, Chapter 3 = Separating the Analyte from Interferents.",
+        whyCorrect: "Chapter 2 is the chapter that covers Sampling and Sample Preparation according to the course breakdown in the answer key (where Chapter 1 is Safety in Lab and Chapter 3 is Separating the Analyte from Interferents).",
+        whyWrong: {
+          A: "Chapter 1 covers Safety in Lab, not Sampling and Sample Preparation.",
+          C: "Chapter 3 covers Separating the Analyte from Interferents, not Sampling and Sample Preparation.",
+          D: "Sampling and Sample Preparation is covered in Chapter 2, not Chapter 4."
+        }
+      },
+      {
+        id: 2,
+        level: 1,
+        levelTitle: "Level 1 - Easy (Questions 1-10)",
+        question: "2. Which statement about eye protection in the lab is correct?",
+        options: {
+          A: "Contact lenses are allowed if they are worn under goggles",
+          B: "Safety goggles are obligatory and contact lenses are forbidden",
+          C: "Contact lenses can replace safety goggles",
+          D: "Goggles are optional for short experiments"
+        },
+        correct: "B",
+        keyExplanation: "Goggles are obligatory; wearing contact lenses in the lab is not allowed.",
+        whyCorrect: "Safety goggles are obligatory in the lab and wearing contact lenses is not allowed, matching the rule that goggles are mandatory and contact lenses are forbidden.",
+        whyWrong: {
+          A: "Wearing contact lenses in the lab is not allowed at all, even if worn beneath goggles.",
+          C: "Contact lenses do not provide eye protection and cannot replace obligatory safety goggles.",
+          D: "Safety goggles are obligatory in the lab and are not optional for short experiments."
+        }
+      },
+      {
+        id: 3,
+        level: 1,
+        levelTitle: "Level 1 - Easy (Questions 1-10)",
+        question: "3. Which type of shoes must be worn in the lab?",
+        options: {
+          A: "Closed shoes",
+          B: "Sandals",
+          C: "Flip-flops",
+          D: "Open-toe shoes with socks"
+        },
+        correct: "A",
+        keyExplanation: "Closed shoes only - no sandals or flip-flops.",
+        whyCorrect: "Closed shoes are required in the lab because the lab rule specifies closed shoes only.",
+        whyWrong: {
+          B: "Sandals are not permitted; the lab rule specifies closed shoes only, with no sandals or flip-flops.",
+          C: "Flip-flops are not permitted; the lab rule specifies closed shoes only, with no sandals or flip-flops.",
+          D: "Open-toe shoes leave the toes exposed rather than following the rule of closed shoes only."
+        }
+      },
+      {
+        id: 4,
+        level: 1,
+        levelTitle: "Level 1 - Easy (Questions 1-10)",
+        question: "4. Which of the following is part of the correct dress code?",
+        options: {
+          A: "A lab coat left open to stay cool",
+          B: "Long hair left loose over the lab coat",
+          C: "A lab coat closed in the front and long hair tied up",
+          D: "A shawl or loose-sleeved blouse over the lab coat"
+        },
+        correct: "C",
+        keyExplanation: "The lab coat must be closed in the front and long hair tied up; shawls and loose sleeves are not allowed.",
+        whyCorrect: "The lab coat must be closed in the front and long hair must be tied up, which directly matches the answer key's dress code rule.",
+        whyWrong: {
+          A: "Leaving the lab coat open violates the rule that the lab coat must be closed in the front.",
+          B: "Leaving long hair loose violates the rule that long hair must be tied up.",
+          D: "Wearing shawls or loose sleeves is explicitly not allowed under the lab dress code."
+        }
+      },
+      {
+        id: 5,
+        level: 1,
+        levelTitle: "Level 1 - Easy (Questions 1-10)",
+        question: "5. Which of the following is NOT allowed in the lab?",
+        options: {
+          A: "Wearing safety goggles",
+          B: "Wearing closed shoes",
+          C: "Eating or drinking",
+          D: "Tying up long hair"
+        },
+        correct: "C",
+        keyExplanation: "Eating and drinking (and smoking) are forbidden in the lab.",
+        whyCorrect: "Eating and drinking (along with smoking) are forbidden in the lab according to the answer key.",
+        whyWrong: {
+          A: "Wearing safety goggles is obligatory in the lab, not forbidden.",
+          B: "Wearing closed shoes is required in the lab, not forbidden.",
+          D: "Tying up long hair is part of the required lab dress code, not forbidden."
+        }
+      },
+      {
+        id: 6,
+        level: 1,
+        levelTitle: "Level 1 - Easy (Questions 1-10)",
+        question: "6. Wearing headphones to listen to music in the lab is not allowed because:",
+        options: {
+          A: "You may not hear alarms",
+          B: "They damage the equipment",
+          C: "They do not fit under safety goggles",
+          D: "They are made of flammable material"
+        },
+        correct: "A",
+        keyExplanation: "Headphones may prevent you from hearing alarms.",
+        whyCorrect: "Headphones are disallowed because they may prevent you from hearing alarms in the lab.",
+        whyWrong: {
+          B: "The rule against headphones is based on preventing you from hearing alarms, not damaging equipment.",
+          C: "Headphones are worn over the ears rather than under safety goggles, and the key reason is that they may prevent you from hearing alarms.",
+          D: "The answer key states that headphones are disallowed because they may prevent you from hearing alarms."
+        }
+      },
+      {
+        id: 7,
+        level: 1,
+        levelTitle: "Level 1 - Easy (Questions 1-10)",
+        question: "7. Eye showers should be run and cleaned:",
+        options: {
+          A: "Only after an accident",
+          B: "Once a year",
+          C: "Every month",
+          D: "Every day"
+        },
+        correct: "C",
+        keyExplanation: "Recommendation: run and clean the eye showers every month.",
+        whyCorrect: "The recommendation in the answer key is to run and clean the eye showers every month.",
+        whyWrong: {
+          A: "Waiting until after an accident contradicts the recommendation to run and clean the eye showers every month.",
+          B: "Once a year is less frequent than the recommended schedule of running and cleaning eye showers every month.",
+          D: "The answer key specifies the recommendation to run and clean the eye showers every month, not every day."
+        }
+      },
+      {
+        id: 8,
+        level: 1,
+        levelTitle: "Level 1 - Easy (Questions 1-10)",
+        question: "8. The sandbox in the lab is used to extinguish:",
+        options: {
+          A: "Fires caused by gas leaks",
+          B: "Burning paper only",
+          C: "Electrical equipment fires",
+          D: "Burning metals"
+        },
+        correct: "D",
+        keyExplanation: "The sandbox is for extinguishing burning metals.",
+        whyCorrect: "The answer key states that the sandbox is for extinguishing burning metals.",
+        whyWrong: {
+          A: "Fires caused by gas leaks are not what the sandbox is for; the sandbox is for extinguishing burning metals.",
+          B: "The sandbox is specifically for extinguishing burning metals, not burning paper only.",
+          C: "The answer key specifies that the sandbox is for extinguishing burning metals."
+        }
+      },
+      {
+        id: 9,
+        level: 1,
+        levelTitle: "Level 1 - Easy (Questions 1-10)",
+        question: "9. Which of the following is a recommended lab practice?",
+        options: {
+          A: "Leaving containers unlabeled if you will use them soon",
+          B: "Running between benches to save time",
+          C: "Keeping your lunch in the lab fridge",
+          D: "Washing your hands before and after manipulations"
+        },
+        correct: "D",
+        keyExplanation: "Also recommended: don't obstruct walkways/exits, label all recipients, use clean and functional material.",
+        whyCorrect: "Washing your hands before and after manipulations is a recommended lab practice (alongside not obstructing walkways/exits, labeling all recipients, and using clean and functional material).",
+        whyWrong: {
+          A: "Leaving containers unlabeled is unsafe; the answer key recommends labeling all recipients.",
+          B: "Running between benches is hazardous and is not a recommended lab practice.",
+          C: "Keeping food/lunch in the lab is unsafe and contradicts safe lab practices (eating/drinking is forbidden)."
+        }
+      },
+      {
+        id: 10,
+        level: 1,
+        levelTitle: "Level 1 - Easy (Questions 1-10)",
+        question: "10. True or False: A person may work alone in the lab if the experiment is simple.",
+        options: {
+          A: "True",
+          B: "False"
+        },
+        correct: "B",
+        keyExplanation: "You must never work without a colleague within hearing distance.",
+        whyCorrect: "False is correct because you must never work without a colleague within hearing distance, even if an experiment seems simple.",
+        whyWrong: {
+          A: "True is incorrect because you must never work without a colleague within hearing distance."
+        }
+      },
+
+      // ==================== LEVEL 2 - MEDIUM (Questions 11-20) ====================
+      {
+        id: 11,
+        level: 2,
+        levelTitle: "Level 2 - Medium (Questions 11-20)",
+        question: "11. Which document gives detailed information about a chemical's hazards, safe handling and emergency measures?",
+        options: {
+          A: "Lab notebook",
+          B: "Equipment manual",
+          C: "Safety Data Sheet (SDS)",
+          D: "Sampling plan"
+        },
+        correct: "C",
+        keyExplanation: "Safety Data Sheets (SDS) describe hazards, handling, storage and first-aid measures of chemicals.",
+        whyCorrect: "Safety Data Sheets (SDS) describe hazards, handling, storage, and first-aid measures of chemicals, matching the question.",
+        whyWrong: {
+          A: "A lab notebook records experimental work rather than providing chemical hazard, handling, storage, and first-aid details like an SDS.",
+          B: "An equipment manual covers instruments/equipment rather than chemical hazards, handling, storage, and first-aid measures.",
+          D: "A sampling plan governs how samples are collected/prepared, not chemical hazards and first-aid measures."
+        }
+      },
+      {
+        id: 12,
+        level: 2,
+        levelTitle: "Level 2 - Medium (Questions 11-20)",
+        question: "12. Regarding chemical products, which statement is correct?",
+        options: {
+          A: "They can be taken out of the building if they are labeled",
+          B: "They can be taken home in small amounts",
+          C: "They must not be brought into or taken out of the building",
+          D: "They can be taken out only if you wear gloves"
+        },
+        correct: "C",
+        keyExplanation: "Bringing chemical products to or taking them out of the building is not allowed.",
+        whyCorrect: "Bringing chemical products to or taking them out of the building is not allowed, so stating that they must not be brought into or taken out of the building is correct.",
+        whyWrong: {
+          A: "Having a label does not make it allowed; bringing chemical products to or taking them out of the building is not allowed.",
+          B: "Taking chemicals home—even in small amounts—is not allowed because bringing or taking chemical products out of the building is forbidden.",
+          D: "Wearing gloves does not permit removing chemicals from the building; taking them out is not allowed."
+        }
+      },
+      {
+        id: 13,
+        level: 2,
+        levelTitle: "Level 2 - Medium (Questions 11-20)",
+        question: "13. All of the following are benefits of order and cleanliness in the lab EXCEPT:",
+        options: {
+          A: "Avoiding contaminations",
+          B: "Increasing the spread of bad smells",
+          C: "Limiting the risk of ignition and fire",
+          D: "Preventing accidents"
+        },
+        correct: "B",
+        keyExplanation: "Order and cleanliness prevent bad smells from spreading - they don't increase it.",
+        whyCorrect: "Order and cleanliness prevent bad smells from spreading rather than increasing their spread, making this the correct EXCEPT choice.",
+        whyWrong: {
+          A: "Avoiding contaminations is a genuine benefit of order and cleanliness in the lab.",
+          C: "Limiting the risk of ignition and fire is a genuine benefit of order and cleanliness in the lab.",
+          D: "Preventing accidents is a genuine benefit of order and cleanliness in the lab."
+        }
+      },
+      {
+        id: 14,
+        level: 2,
+        levelTitle: "Level 2 - Medium (Questions 11-20)",
+        question: "14. Which gloves are recommended for the manipulation of glassware?",
+        options: {
+          A: "Kevlar gloves (green)",
+          B: "Nitrile gloves (blue)",
+          C: "Vinyl gloves (white)",
+          D: "Latex gloves (yellow)"
+        },
+        correct: "A",
+        keyExplanation: "Kevlar (green) gloves are used for glassware.",
+        whyCorrect: "Kevlar (green) gloves are used for glassware according to the answer key.",
+        whyWrong: {
+          B: "Nitrile gloves are used for chemicals/solvents/corrosive or toxic substances, whereas Kevlar (green) gloves are used for glassware.",
+          C: "Vinyl gloves are not the gloves specified for glassware; Kevlar (green) gloves are used for glassware.",
+          D: "Latex gloves are not the gloves specified for glassware; Kevlar (green) gloves are used for glassware."
+        }
+      },
+      {
+        id: 15,
+        level: 2,
+        levelTitle: "Level 2 - Medium (Questions 11-20)",
+        question: "15. Which of the following is NOT a property of lab coat fabrics?",
+        options: {
+          A: "They protect the underlying clothes",
+          B: "They reject odors",
+          C: "They are easily flammable",
+          D: "They reject liquids"
+        },
+        correct: "C",
+        keyExplanation: "Lab coat fabrics reject liquids and odors, protect clothes and are NOT flammable.",
+        whyCorrect: "Lab coat fabrics are NOT flammable—they reject liquids and odors and protect underlying clothes—so 'They are easily flammable' is the correct answer for what is NOT a property.",
+        whyWrong: {
+          A: "Protecting underlying clothes is a real property of lab coat fabrics stated in the answer key.",
+          B: "Rejecting odors is a real property of lab coat fabrics stated in the answer key.",
+          D: "Rejecting liquids is a real property of lab coat fabrics stated in the answer key."
+        }
+      },
+      {
+        id: 16,
+        level: 2,
+        levelTitle: "Level 2 - Medium (Questions 11-20)",
+        question: "16. Which glove type is suitable for acids, bases and alcohols and also for toxic or corrosive products and solvents?",
+        options: {
+          A: "Latex gloves",
+          B: "Nitrile gloves",
+          C: "Vinyl gloves",
+          D: "Kevlar gloves"
+        },
+        correct: "B",
+        keyExplanation: "Vinyl or nitrile for acids/bases/alcohols, but only nitrile for toxic/corrosive products and solvents.",
+        whyCorrect: "While vinyl or nitrile can be used for acids, bases, and alcohols, only nitrile is suitable for toxic or corrosive products and solvents.",
+        whyWrong: {
+          A: "Latex gloves are not the specified choice for solvents and toxic/corrosive products; nitrile is required for those.",
+          C: "Vinyl can be used for acids, bases, and alcohols, but only nitrile is for toxic/corrosive products and solvents.",
+          D: "Kevlar gloves are used for glassware rather than solvents and toxic/corrosive chemicals."
+        }
+      },
+      {
+        id: 17,
+        level: 2,
+        levelTitle: "Level 2 - Medium (Questions 11-20)",
+        question: "17. Which statement about lab gloves is correct?",
+        options: {
+          A: "They should stay on while using keyboards, telephones and door handles",
+          B: "They can be worn all day if they look clean",
+          C: "They should be changed at least every work hour because they become porous with time",
+          D: "Latex gloves are the best choice for solvents"
+        },
+        correct: "C",
+        keyExplanation: "Change gloves when soiled/leaking, after a manipulation, and at least every hour. Remove them before touching keyboards, phones, door handles to avoid spreading contamination.",
+        whyCorrect: "Gloves must be changed when soiled or leaking, after a manipulation, and at least every hour (as they become porous over time).",
+        whyWrong: {
+          A: "You must remove gloves before touching keyboards, phones, and door handles to avoid spreading contamination.",
+          B: "Gloves cannot be worn all day just because they look clean; they must be changed at least every hour, when soiled/leaking, and after a manipulation.",
+          D: "Nitrile—not latex—is the glove type specified for solvents."
+        }
+      },
+      {
+        id: 18,
+        level: 2,
+        levelTitle: "Level 2 - Medium (Questions 11-20)",
+        question: "18. Which statement about fume hoods is correct?",
+        options: {
+          A: "Lower the glass pane for better ventilation, and keep at least one hood per lab on low speed, even at night",
+          B: "Leave the ventilation running in all unused hoods",
+          C: "Raise the glass pane fully for better ventilation",
+          D: "Switch off all hoods in the lab at night to save energy"
+        },
+        correct: "A",
+        keyExplanation: "Also: activate ventilation before use and work at least 15 cm inside the hood.",
+        whyCorrect: "Lowering the glass pane and keeping at least one hood per lab on low speed even at night matches the fume hood rule (along with activating ventilation before use and working at least 15 cm inside the hood).",
+        whyWrong: {
+          B: "The rule specifies keeping at least one hood per lab on low speed even at night, rather than running ventilation in all unused hoods.",
+          C: "Raising the glass pane is not the correct ventilation practice; lowering the glass pane provides better containment/ventilation.",
+          D: "Switching off all hoods at night contradicts keeping at least one hood per lab on low speed even at night."
+        }
+      },
+      {
+        id: 19,
+        level: 2,
+        levelTitle: "Level 2 - Medium (Questions 11-20)",
+        question: "19. A corrosive substance has splashed into your eyes. What should you use immediately?",
+        options: {
+          A: "The sandbox",
+          B: "The gas mask",
+          C: "The fire blanket",
+          D: "The eye washing station"
+        },
+        correct: "D",
+        keyExplanation: "Eye injuries by corrosive substances are treated by flushing at the eye washing station.",
+        whyCorrect: "Eye injuries caused by corrosive substances are treated by flushing at the eye washing station.",
+        whyWrong: {
+          A: "The sandbox is for extinguishing burning metals, not treating eye splashes.",
+          B: "A gas mask does not flush corrosive chemicals out of the eyes; eye injuries from corrosive substances are flushed at the eye washing station.",
+          C: "A fire blanket is for fire emergencies, not flushing corrosive substances from the eyes."
+        }
+      },
+      {
+        id: 20,
+        level: 2,
+        levelTitle: "Level 2 - Medium (Questions 11-20)",
+        question: "20. When diluting an acid with water, you should:",
+        options: {
+          A: "Add the acid to the water",
+          B: "Heat the water first, then add acid",
+          C: "Mix both quickly in a closed bottle",
+          D: "Add the water to the acid"
+        },
+        correct: "A",
+        keyExplanation: "Always add acid to water, never the reverse.",
+        whyCorrect: "You should always add acid to water, and never do the reverse.",
+        whyWrong: {
+          B: "Heating the water first is not the rule; you must always add acid to water, never the reverse.",
+          C: "Mixing quickly in a closed bottle is hazardous; always add acid to water, never the reverse.",
+          D: "Adding water to acid is the reverse of the safe rule—always add acid to water, never the reverse."
+        }
+      },
+
+      // ==================== LEVEL 3 - CHALLENGING (Questions 21-30) ====================
+      {
+        id: 21,
+        level: 3,
+        levelTitle: "Level 3 - Challenging (Questions 21-30)",
+        question: "21. Which pair of spill and treatment is correct?",
+        options: {
+          A: "Acid spill: water only; base spill: acetic acid",
+          B: "Acid spill: boric acid; base spill: acetic acid",
+          C: "Acid spill: NaHCO3 (sodium bicarbonate); base spill: boric acid",
+          D: "Acid spill: boric acid; base spill: NaHCO3"
+        },
+        correct: "C",
+        keyExplanation: "Acid spills are neutralized with NaHCO3; base spills with boric acid.",
+        whyCorrect: "Acid spills are neutralized with NaHCO3 (sodium bicarbonate) and base spills are neutralized with boric acid, matching the answer key.",
+        whyWrong: {
+          A: "Acid spills are neutralized with NaHCO3 rather than water only, and base spills are neutralized with boric acid.",
+          B: "Acid spills are neutralized with NaHCO3, not boric acid.",
+          D: "This reverses the treatments: NaHCO3 neutralizes acid spills and boric acid neutralizes base spills."
+        }
+      },
+      {
+        id: 22,
+        level: 3,
+        levelTitle: "Level 3 - Challenging (Questions 21-30)",
+        question: "22. Which response is correct?",
+        options: {
+          A: "Mercury spill: flush with water; chemical on skin: neutralize with NaHCO3",
+          B: "Mercury spill: use Resisorb or elemental sulphur; chemical spilled on skin: wash with water",
+          C: "Mercury spill: sweep it up with a broom; chemical on skin: wipe with a dry paper towel",
+          D: "Mercury spill: cover with sand; chemical on skin: apply boric acid"
+        },
+        correct: "B",
+        keyExplanation: "Hg spills: Resisorb, elemental sulphur or Hg sponge. Spill on skin: water.",
+        whyCorrect: "Mercury (Hg) spills are treated with Resisorb, elemental sulphur (or Hg sponge), and chemical spills on skin are washed with water.",
+        whyWrong: {
+          A: "Hg spills are treated with Resisorb, elemental sulphur, or an Hg sponge (not water), and skin spills are washed with water.",
+          C: "Sweeping mercury with a broom or wiping a skin spill with a dry paper towel does not follow the required Hg/skin spill responses.",
+          D: "The answer key specifies Resisorb, elemental sulphur, or Hg sponge for Hg spills and water for chemicals spilled on skin."
+        }
+      },
+      {
+        id: 23,
+        level: 3,
+        levelTitle: "Level 3 - Challenging (Questions 21-30)",
+        question: "23. Which is the correct way to handle reagents?",
+        options: {
+          A: "Put a pipette directly into the original bottle to save time",
+          B: "Pour leftover chemical down the sink to keep the bench clean",
+          C: "Pour unused chemical back into the original container",
+          D: "Transfer a small quantity into a clean beaker or weigh dish, and label any container immediately after adding a chemical"
+        },
+        correct: "D",
+        keyExplanation: "Never introduce anything into the original container; leftover chemicals are discarded as chemical waste, not poured down the sink.",
+        whyCorrect: "Transferring a small portion to a clean beaker or weigh dish and labeling containers immediately avoids introducing anything into the original container and keeps identities clear.",
+        whyWrong: {
+          A: "Putting a pipette directly into the original bottle violates the rule to never introduce anything into the original container.",
+          B: "Leftover chemicals must be discarded as chemical waste, not poured down the sink.",
+          C: "Putting unused chemicals back into the original container violates the rule to never introduce anything into the original container."
+        }
+      },
+      {
+        id: 24,
+        level: 3,
+        levelTitle: "Level 3 - Challenging (Questions 21-30)",
+        question: "24. Which is a correct way to handle glassware?",
+        options: {
+          A: "Carry long glassware horizontally",
+          B: "Insert glass tubing into rubber stoppers without lubrication",
+          C: "Place hot glass on a cold surface to cool it quickly",
+          D: "Inspect it for cracks, avoid using broken items, and use wooden tongs for hot glass"
+        },
+        correct: "D",
+        keyExplanation: "Also: transport elongated glassware upright, secure thermometers/pipets in holders, avoid temperature shock.",
+        whyCorrect: "Inspecting glassware for cracks, avoiding broken items, and using wooden tongs for hot glass align with safe glassware handling and avoiding temperature shock.",
+        whyWrong: {
+          A: "Elongated glassware should be transported upright, not carried horizontally.",
+          B: "Inserting glass tubing into rubber stoppers without lubrication risks breakage and injury.",
+          C: "Placing hot glass on a cold surface causes temperature shock, which must be avoided."
+        }
+      },
+      {
+        id: 25,
+        level: 3,
+        levelTitle: "Level 3 - Challenging (Questions 21-30)",
+        question: "25. Which statement about heating equipment is correct?",
+        options: {
+          A: "Solvent-washed equipment should not be placed in drying ovens",
+          B: "Plastic gloves can be used to remove items from muffle furnaces",
+          C: "Heating-device settings can be changed without informing the technician",
+          D: "A small sealed container can be heated safely"
+        },
+        correct: "A",
+        keyExplanation: "Never heat sealed containers (explosion risk); use wooden tongs for high temperatures; notify technicians before changing settings.",
+        whyCorrect: "Not placing solvent-washed equipment in drying ovens prevents solvent vapor hazards in heating equipment, consistent with the heating safety rules.",
+        whyWrong: {
+          B: "Plastic gloves are not safe for high-temperature furnaces; wooden tongs are used for high temperatures.",
+          C: "You must notify technicians before changing heating-device settings.",
+          D: "You must never heat sealed containers because of the explosion risk."
+        }
+      },
+      {
+        id: 26,
+        level: 3,
+        levelTitle: "Level 3 - Challenging (Questions 21-30)",
+        question: "26. Which statement about compressed gas cylinders is correct?",
+        options: {
+          A: "A regulator may be modified to fit any cylinder",
+          B: "A damaged cylinder is harmless if it is still full",
+          C: "You should move a heavy cylinder alone to save time",
+          D: "Cylinders should be secured with chains"
+        },
+        correct: "D",
+        keyExplanation: "A damaged cylinder can behave like a projectile and puncture cement walls; ask your instructor before moving one.",
+        whyCorrect: "Securing compressed gas cylinders with chains prevents them from tipping or falling during lab use.",
+        whyWrong: {
+          A: "Modifying a regulator to fit another cylinder is unsafe and not allowed.",
+          B: "A damaged cylinder is dangerous—it can behave like a projectile and puncture cement walls.",
+          C: "You should not move cylinders on your own without following proper handling and asking your instructor before moving one."
+        }
+      },
+      {
+        id: 27,
+        level: 3,
+        levelTitle: "Level 3 - Challenging (Questions 21-30)",
+        question: "27. Why must a regulator previously used with H2 or compressed air never be used for O2?",
+        options: {
+          A: "Oxygen will change color in the regulator",
+          B: "Residues (hydrogen, oil or contaminants) can react violently with pure oxygen, causing fire or explosion",
+          C: "The regulator thread will no longer fit",
+          D: "The pressure gauge will give wrong readings"
+        },
+        correct: "B",
+        keyExplanation: "Pure oxygen strongly supports combustion; contaminants left in the regulator may ignite or explode.",
+        whyCorrect: "Pure oxygen strongly supports combustion, and residues or contaminants left in the regulator (such as hydrogen, oil, or other contaminants) can ignite or explode.",
+        whyWrong: {
+          A: "The danger is that pure oxygen strongly supports combustion and contaminants in the regulator may ignite or explode, not a color change.",
+          C: "The key hazard is fire or explosion because pure oxygen strongly supports combustion and contaminants may ignite or explode.",
+          D: "The key hazard is fire or explosion because pure oxygen strongly supports combustion and contaminants may ignite or explode."
+        }
+      },
+      {
+        id: 28,
+        level: 3,
+        levelTitle: "Level 3 - Challenging (Questions 21-30)",
+        question: "28. Which procedure is correct in biological safety?",
+        options: {
+          A: "Sanitize the work area with 1:10 diluted bleach or a disinfectant and sterilize used tools before disposing of them",
+          B: "Pour bacterial cultures directly into the sink",
+          C: "Sterilize loops and spreaders by rinsing with tap water",
+          D: "Disinfect a spill of bacteria-contaminated water first, then clean it"
+        },
+        correct: "A",
+        keyExplanation: "Clean the spill area first, then disinfect; sterilize loops/spreaders by flaming; dispose of used paper towels and gloves properly.",
+        whyCorrect: "Sanitizing the work area with 1:10 diluted bleach or a disinfectant and sterilizing used tools before disposal aligns with proper biological safety practices.",
+        whyWrong: {
+          B: "Bacterial cultures must not be poured directly into the sink.",
+          C: "Loops and spreaders are sterilized by flaming rather than rinsing with tap water.",
+          D: "The answer key specifies to clean the spill area first, then disinfect."
+        }
+      },
+      {
+        id: 29,
+        level: 3,
+        levelTitle: "Level 3 - Challenging (Questions 21-30)",
+        question: "29. Which statement about electrical safety is correct?",
+        options: {
+          A: "Consult your supervisor before using equipment above 50 V, and use only one hand when adjusting high-voltage equipment",
+          B: "Extension cords are the preferred way to power equipment",
+          C: "Use both hands for better stability when adjusting high-voltage equipment",
+          D: "High-voltage equipment may be modified if it is switched off"
+        },
+        correct: "A",
+        keyExplanation: "Keep your free hand in a pocket or behind your back; keep electrical panels unobstructed; stay away from extension cords.",
+        whyCorrect: "Consulting your supervisor before using equipment above 50 V and using one hand (keeping your free hand in a pocket or behind your back) matches safe high-voltage practices.",
+        whyWrong: {
+          B: "You should stay away from extension cords rather than treating them as the preferred way to power equipment.",
+          C: "Using both hands on high-voltage equipment is unsafe; keep your free hand in a pocket or behind your back.",
+          D: "Switching off equipment does not permit unauthorized modification of high-voltage equipment."
+        }
+      },
+      {
+        id: 30,
+        level: 3,
+        levelTitle: "Level 3 - Challenging (Questions 21-30)",
+        question: "30. Which is a correct laser safety rule?",
+        options: {
+          A: "Align your head with the beam to check its direction",
+          B: "Keep the beam at head level for easier alignment",
+          C: "Use ordinary safety goggles and look at the beam to check alignment",
+          D: "Wear goggles designed for the laser's power, use beam stops, and avoid crossing beams"
+        },
+        correct: "D",
+        keyExplanation: "Never look into the beam; keep the beam at or below chest level; use laser curtains and signage.",
+        whyCorrect: "Wearing goggles rated for the laser, using beam stops, and avoiding crossing beams align with laser safety rules (alongside never looking into the beam and keeping the beam at or below chest level).",
+        whyWrong: {
+          A: "Never align your head with or look into a laser beam.",
+          B: "Keep the beam at or below chest level, not at head level.",
+          C: "Never look into the beam to check alignment, and use laser-specific eye protection rather than ordinary safety goggles."
+        }
+      }
+    ];
+
+    const state = {
+      selections: {} // { [questionId]: 'A' | 'B' | 'C' | 'D' }
+    };
+
+    const quizContainer = document.getElementById('quizContainer');
+    const answeredCountEl = document.getElementById('answeredCount');
+    const correctCountEl = document.getElementById('correctCount');
+    const progressBarEl = document.getElementById('progressBar');
+    const resetBtn = document.getElementById('resetBtn');
+    const resetNotice = document.getElementById('resetNotice');
+
+    function updateStats() {
+      const total = QUIZ_QUESTIONS.length;
+      const answered = Object.keys(state.selections).length;
+      let correct = 0;
+
+      for (const q of QUIZ_QUESTIONS) {
+        if (state.selections[q.id] === q.correct) {
+          correct += 1;
+        }
+      }
+
+      answeredCountEl.textContent = `${answered}/${total}`;
+      correctCountEl.textContent = `${correct}`;
+      progressBarEl.style.width = `${Math.round((answered / total) * 100)}%`;
+    }
+
+    function renderFeedback(question, chosen) {
+      const isCorrect = chosen === question.correct;
+      const correctText = question.options[question.correct];
+      const chosenText = question.options[chosen];
+
+      if (isCorrect) {
+        return `
+          <div class="feedback-enter mt-4 rounded-xl border border-emerald-300 bg-emerald-50 p-4 text-emerald-950 space-y-1.5">
+            <div class="font-bold text-emerald-800 text-sm sm:text-base">
+              Correct — ${chosen}. ${chosenText}
+            </div>
+            <p class="text-xs sm:text-sm leading-relaxed">
+              <span class="font-semibold">Why it is correct:</span> ${question.whyCorrect}
+            </p>
+            <p class="text-xs text-emerald-900/90 leading-relaxed">
+              <span class="font-semibold">Answer key note:</span> ${question.keyExplanation}
+            </p>
+          </div>
+        `;
+      }
+
+      const wrongReason = question.whyWrong[chosen] || "This option does not follow the lab safety rule in the provided PDF.";
+
+      return `
+        <div class="feedback-enter mt-4 rounded-xl border border-rose-300 bg-rose-50 p-4 text-rose-950 space-y-2.5">
+          <div class="font-bold text-rose-800 text-sm sm:text-base">
+            Incorrect — You selected ${chosen}. ${chosenText}
+          </div>
+          <p class="text-xs sm:text-sm leading-relaxed bg-white/80 border border-rose-200 rounded-lg p-2.5">
+            <span class="font-semibold text-rose-900">Why ${chosen} is wrong:</span> ${wrongReason}
+          </p>
+          <div class="text-xs sm:text-sm leading-relaxed bg-emerald-50 border border-emerald-200 rounded-lg p-2.5 text-emerald-950 space-y-1">
+            <div class="font-bold text-emerald-900">
+              Correct answer: ${question.correct}. ${correctText}
+            </div>
+            <p>
+              <span class="font-semibold text-emerald-900">Why ${question.correct} is correct:</span> ${question.whyCorrect}
+            </p>
+            <p class="text-xs text-emerald-900/90">
+              <span class="font-semibold">Answer key note:</span> ${question.keyExplanation}
+            </p>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderQuestion(question) {
+      const chosen = state.selections[question.id] || null;
+      const keys = Object.keys(question.options);
+
+      const optionsMarkup = keys
+        .map((key) => {
+          const text = question.options[key];
+          let cardClasses = "border-slate-200 bg-white hover:border-slate-400 hover:bg-slate-50 text-slate-800";
+          let badgeClasses = "border-slate-300 bg-slate-100 text-slate-700";
+
+          if (chosen !== null) {
+            if (key === question.correct) {
+              cardClasses = "border-emerald-500 bg-emerald-50/80 text-emerald-950 ring-1 ring-emerald-500";
+              badgeClasses = "border-emerald-600 bg-emerald-600 text-white";
+            } else if (key === chosen && key !== question.correct) {
+              cardClasses = "border-rose-500 bg-rose-50/80 text-rose-950 ring-1 ring-rose-500";
+              badgeClasses = "border-rose-600 bg-rose-600 text-white";
+            } else {
+              cardClasses = "border-slate-200 bg-slate-50/60 text-slate-500";
+              badgeClasses = "border-slate-200 bg-slate-100 text-slate-500";
+            }
+          }
+
+          return `
+            <button
+              type="button"
+              data-qid="${question.id}"
+              data-option="${key}"
+              class="option-card w-full text-left flex items-start gap-3 p-3.5 rounded-xl border ${cardClasses} cursor-pointer focus:outline-none focus:ring-2 focus:ring-slate-400"
+            >
+              <span class="shrink-0 w-7 h-7 rounded-lg border text-xs font-bold flex items-center justify-center ${badgeClasses}">
+                ${key}
+              </span>
+              <span class="text-sm sm:text-[15px] font-medium leading-snug pt-0.5">
+                ${text}
+              </span>
+            </button>
+          `;
+        })
+        .join("");
+
+      return `
+        <article id="question-${question.id}" class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-2xs">
+          <h3 class="text-base sm:text-[17px] font-bold text-slate-900 leading-snug mb-3.5">
+            ${question.question}
+          </h3>
+          <div class="space-y-2.5">
+            ${optionsMarkup}
+          </div>
+          <div id="feedback-${question.id}">
+            ${chosen ? renderFeedback(question, chosen) : ""}
+          </div>
+        </article>
+      `;
+    }
+
+    function renderAll() {
+      const levels = [
+        { level: 1, heading: "Level 1 - Easy (Questions 1-10)" },
+        { level: 2, heading: "Level 2 - Medium (Questions 11-20)" },
+        { level: 3, heading: "Level 3 - Challenging (Questions 21-30)" }
+      ];
+
+      quizContainer.innerHTML = levels
+        .map((grp) => {
+          const items = QUIZ_QUESTIONS.filter((q) => q.level === grp.level);
+          return `
+            <section class="space-y-4">
+              <h2 class="text-base sm:text-lg font-extrabold text-slate-800 border-b border-slate-200 pb-2">
+                ${grp.heading}
+              </h2>
+              <div class="space-y-4">
+                ${items.map(renderQuestion).join("")}
+              </div>
+            </section>
+          `;
+        })
+        .join("");
+
+      updateStats();
+    }
+
+    quizContainer.addEventListener('click', (event) => {
+      const btn = event.target.closest('.option-card');
+      if (!btn) return;
+
+      const qid = Number(btn.getAttribute('data-qid'));
+      const chosen = btn.getAttribute('data-option');
+      const question = QUIZ_QUESTIONS.find((q) => q.id === qid);
+      if (!question) return;
+
+      state.selections[qid] = chosen;
+
+      const article = document.getElementById(`question-${qid}`);
+      if (article) {
+        const temp = document.createElement('div');
+        temp.innerHTML = renderQuestion(question);
+        article.replaceWith(temp.firstElementChild);
+      }
+
+      updateStats();
+    });
+
+    resetBtn.addEventListener('click', () => {
+      state.selections = {};
+      renderAll();
+
+      resetNotice.classList.remove('hidden');
+      window.clearTimeout(resetBtn._timer);
+      resetBtn._timer = window.setTimeout(() => {
+        resetNotice.classList.add('hidden');
+      }, 2000);
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>
